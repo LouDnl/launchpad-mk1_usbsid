@@ -83,7 +83,7 @@ Select a port named like "Launchpad Mini MIDI 1" (ALSA client "Launchpad Mini") 
 ```sh
 uv tool install --editable tools/remap
 launchpad-remap gui                                     # config editor
-launchpad-remap upload -c layouts/usbsid-pico-apps.toml
+launchpad-remap upload -c layouts/usbsid-pico-apps-steps.toml
 ```
 
 Start GUI without installing:
@@ -97,8 +97,7 @@ Commands and config format: [`tools/remap/README.md`](tools/remap/README.md).
 Included layouts (details in [`layouts/README.md`](layouts/README.md)):
 
 - `launchpad-mini-mk1.toml`: general layout
-- `usbsid-pico-apps.toml`: 3 pages for USBSID-Pico
-- `usbsid-pico-apps-steps.toml`: same pages with step buttons
+- `usbsid-pico-apps-steps.toml`: 3 pages for USBSID-Pico with step buttons
 
 ## SWD tools
 

@@ -28,7 +28,7 @@ While a C64 app runs, firmware forwards every CC except 117-119 to the app. Swit
 | global | side.1 / side.2 | Ch + / Ch - |
 | global | side.3 / side.4 | Prog + / Prog - |
 | global | side.5 / side.6 / side.7 | CC 117 App start / CC 118 App stop / CC 119 App restart (one-shot each, channel 1) |
-| none | top.4, top.7 | Empty on every page. top.7 was CC 64 in usbsid-pico-apps.toml: no handler in firmware, SID SYNTH or Cynthcart |
+| none | top.4, top.7 | Empty on every page. top.7 is free: CC 64 has no handler in firmware, SID SYNTH or Cynthcart |
 
 ## Step buttons (cc_step)
 
@@ -101,7 +101,7 @@ Toggles send 127 and 0. Firmware handle_bit_at treats 127 as set, 0 as clear and
 | - | - | - | - | - | - | - | - | CC 118<br>App stop (1x) |
 | - | - | - | - | - | - | - | - | CC 119<br>App restart (1x) |
 
-R0 envelope, R1 filter and voice, R2 porta, volume, unison detune (cols 6-7 free), R3 LFO rates and depths, R4 LFO enums, R5 arp. Replaces the 0/127-only toggles of usbsid-pico-apps.toml for continuous parameters. CC 28 Pitch acts on currently gated voices only. CC 114 Arp rate changes meaning with MIDI clock (8 divisions).
+R0 envelope, R1 filter and voice, R2 porta, volume, unison detune (cols 6-7 free), R3 LFO rates and depths, R4 LFO enums, R5 arp. CC 28 Pitch acts on currently gated voices only. CC 114 Arp rate changes meaning with MIDI clock (8 divisions).
 
 ## Page apps: SID SYNTH (rows 0-4, top.3, top.5, top.6, side.0) and Cynthcart (rows 5-7)
 
