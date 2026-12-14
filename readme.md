@@ -1,66 +1,105 @@
-<div align="center">
-  <a href="https://fw.anthonyhfm.dev">
-    <img src="header.svg" alt="CoreFW Header" width="100%">
-  </a>
-</div>
+# CoreFW remap fork for Launchpad Mini mk1
 
-CoreFW is a full reimplementation of the firmware for the Novation Launchpad device series. Originally, it was a reverse engineering and binary injection project (`launchpad-injection-cfw`). This tree targets the Novation Launchpad Mini Mk1.
+<img src="header.svg" alt="CoreFW header" width="100%">
+
+Custom firmware for the Novation Launchpad Mini mk1 with user-defined button remapping, plus a host tool, button layouts and SWD tools.
+
+This is a modified version of [CoreFW (launchpad-core-firmware)](https://github.com/anthonyhfm/launchpad-core-firmware) by Anthony Hofmeister and contributors. It is not an official CoreFW release. CoreFW supports many Launchpad models; this fork targets only Mini mk1. Changes are maintained by [LouDnl](https://github.com/LouDnl/launchpad-mk1_usbsid) on branch `remap-mode`, made since November 2026, based on upstream branch `code` at commit `9fdc7bc`.
+
+```sh
+git clone -b remap-mode https://github.com/LouDnl/launchpad-mk1_usbsid.git
+```
 
 > [!NOTE]
 > This project does not redistribute official Novation firmware. CoreFW is custom firmware built through reverse engineering and independent reimplementation of the original firmware. This project is not affiliated with Novation.
 
-## Installation
+## Changes in this fork
 
-Visit [fw.anthonyhfm.dev](https://fw.anthonyhfm.dev) for a step-by-step installation guide that walks you through flashing CoreFW onto your Launchpad.
+- Remap mode in firmware:
+  - Buttons send a note, CC, program change or a native programmer-mode note, switch banks, or step a channel, program or CC value.
+  - Up to 3 banks, stored in internal flash at `0x0800F000` and kept across firmware updates.
+  - Configured over SysEx (remap protocol version 3).
+  - Selected with pad 14 in setup menu (hold Session, fifth top button, about half a second). Start mode when a stored table exists.
+  - Application size is capped at 48 KB to keep remap pages free.
+- Mini mk1 only: code, boot animations and build targets for other models are removed, along with unused modules and dependencies. `tools/syxtool.py` keeps only legacy-format products (Mini mk1 and Launchpad S). Rust toolchain is pinned to 1.94.1.
+- Host tool `launchpad-remap` in [`tools/remap/`](tools/remap/README.md).
+- Button layouts in [`layouts/`](layouts/README.md).
+- SWD tools in [`tools/swd/`](tools/swd/README.md).
+- Corrected Mini mk1 flashing instructions.
 
-Alternatively, download the `.syx` file from the [releases page](../../releases) and flash it manually via the bootloader's MIDI port.
+Kept from CoreFW: Performance mode (with FastLED Apollo support), Programmer mode and DAW session control.
 
-## Features
+## Supported device
 
-- Performance optimizations for lightshow use
-  - Asynchronous MIDI processing
-  - Optimized flash storage read/write routines
-- DAW integration: Session control
-- FastLED Apollo Support
-- Performance Mode
-- Programmer Mode
-- Remap Mode: user-defined button remapping, stored in internal flash (3 banks) and kept across firmware updates
-
-## Device Support
-
-Supported device: Novation Launchpad Mini Mk1 (non-RGB, STM32F103C8).
+Novation Launchpad Mini mk1 (non-RGB, STM32F103C8). No other model is supported.
 
 ## Build
 
-Build the firmware package with the cargo alias:
+Requirements:
+
+- Rust via rustup (version and target come from `rust-toolchain.toml`)
+- `arm-none-eabi-objcopy` on `PATH`
 
 ```sh
 cargo minimk1
 ```
 
-The package is written to `build/core-launchpad-mini-mk1.syx`.
+Output: `build/core-launchpad-mini-mk1.syx`.
 
-### Flashing the firmware manually
+## Flashing
 
-First of all, you need to put your Launchpad into bootloader mode.
+Requirements: Python 3 with `mido` and `python-rtmidi`.
 
-- Unplug the Launchpad from USB, if it is connected.
-- Hold the "Capture MIDI" button on the top right corner of the Launchpad.
-- While holding the button, plug the Launchpad back into USB.
+```sh
+python3 -m pip install mido python-rtmidi
+```
 
-You are now in bootloader mode.
+On distributions that block system-wide pip installs, prefix flash command with `uv run --with mido --with python-rtmidi` instead.
 
-You can flash the firmware using the `flash.py` tooling:
+Enter bootloader mode:
 
-```shell
+1. Unplug Launchpad from USB.
+2. Hold Session, User 1, User 2 and Mixer (four right-most round buttons in top row).
+3. While holding them, plug Launchpad back in.
+
+Then flash:
+
+```sh
 python3 tools/flash.py --delay-ms 20 build/core-launchpad-mini-mk1.syx
 ```
 
-You should see a MIDI port named like "Launchpad Mini MIDI 1" (ALSA client "Launchpad Mini") appear in your MIDI devices list. Select it and the script will flash the firmware to your Launchpad.
+Select a port named like "Launchpad Mini MIDI 1" (ALSA client "Launchpad Mini") from a list. Launchpad reboots into new firmware when flashing is complete.
 
-After the flashing is complete, the Launchpad will automatically reboot into normal operating mode with your new firmware.
+## Host tool and layouts
+
+`launchpad-remap` edits a button mapping in a Tk GUI or a TOML file and uploads it to a device. It can also run a mapping on a host computer through a virtual MIDI port named "Launchpad Remap". It needs Python 3.11 or newer.
+
+```sh
+uv tool install --editable tools/remap
+launchpad-remap upload -c layouts/usbsid-pico-apps.toml
+```
+
+Commands and config format: [`tools/remap/README.md`](tools/remap/README.md).
+
+Included layouts (details in [`layouts/README.md`](layouts/README.md)):
+
+- `launchpad-mini-mk1.toml`: general layout
+- `usbsid-pico-apps.toml`: 3 pages for USBSID-Pico
+- `usbsid-pico-apps-steps.toml`: same pages with step buttons
+
+## SWD tools
+
+[`tools/swd/`](tools/swd/README.md) holds OpenOCD scripts for use with a CMSIS-DAP probe:
+
+- `lp_swd.sh`: read-only chip identification and flash dump
+- `lp_restore.sh`: full 64 KB flash restore from your own backup, dry-run by default
+
+> [!WARNING]
+> `lp_restore.sh` is untested on hardware. A full restore overwrites its bootloader, and a failed or wrong write can leave a unit that is recoverable only over SWD. Read [`tools/swd/README.md`](tools/swd/README.md) before use.
 
 ## Credits
+
+CoreFW, original base of this fork, is by [Anthony Hofmeister](https://github.com/anthonyhfm) and contributors.
 
 [Kaskobi](https://www.youtube.com/@Kaskobi) - Boot Animations
 
