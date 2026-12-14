@@ -43,6 +43,10 @@ the DAW sees raw and remapped messages and the LED writes conflict.
 
 ## GUI
 
+![GUI: switch page](images/gui-switch.png)
+
+More pages: [steps](images/gui-steps.png), [apps](images/gui-apps.png).
+
 - The Launchpad is drawn per page, each button in its off colour with a ring in its on colour
   and a short label (`N 36 ch10`, `CC 64 ch1 T` for toggle, `→ keys` for a page switch).
 - Select a button, edit it on the right, then Apply. "Apply to all pages" writes it as

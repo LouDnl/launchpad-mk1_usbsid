@@ -74,6 +74,12 @@ Select a port named like "Launchpad Mini MIDI 1" (ALSA client "Launchpad Mini") 
 
 `launchpad-remap` edits a button mapping in a Tk GUI or a TOML file and uploads it to a device. It can also run a mapping on a host computer through a virtual MIDI port named "Launchpad Remap". It needs Python 3.11 or newer.
 
+![Remap GUI: toggle page](tools/remap/images/gui-switch.png)
+
+![Remap GUI: step button page](tools/remap/images/gui-steps.png)
+
+![Remap GUI: apps page](tools/remap/images/gui-apps.png)
+
 ```sh
 uv tool install --editable tools/remap
 launchpad-remap gui                                     # config editor
