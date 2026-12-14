@@ -66,10 +66,10 @@ lime_low = [0, 1]
 "top.0" = { page = "switch", color = "amber", off_color = "amber_low" }
 "top.1" = { page = "steps", color = "amber", off_color = "amber_low" }
 "top.2" = { page = "apps", color = "amber", off_color = "amber_low" }
-"side.1" = { channel_step = 1, color = "lime", label = "Ch +" }
-"side.2" = { channel_step = -1, color = "lime", label = "Ch -" }
-"side.3" = { program_step = 1, color = "yellow", label = "Prog +" }
-"side.4" = { program_step = -1, color = "yellow", label = "Prog -" }
+"side.1" = { channel_step = 1, color = "lime", off_color = "green_low", label = "Ch +" }
+"side.2" = { channel_step = -1, color = "lime", off_color = "green_low", label = "Ch -" }
+"side.3" = { program_step = 1, color = "yellow", off_color = "amber_low", label = "Prog +" }
+"side.4" = { program_step = -1, color = "yellow", off_color = "amber_low", label = "Prog -" }
 "side.5" = { cc_step = 117, step = -1, min = 127, channel = 1, color = "green", off_color = "green_low", label = "App start" }
 "side.6" = { cc_step = 118, step = -1, min = 127, channel = 1, color = "red", off_color = "red_low", label = "App stop" }
 "side.7" = { cc_step = 119, step = -1, min = 127, channel = 1, color = "orange", off_color = "orange_low", label = "App restart" }
