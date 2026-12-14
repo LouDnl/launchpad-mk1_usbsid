@@ -4,10 +4,10 @@
 
 Custom firmware for the Novation Launchpad Mini mk1 with user-defined button remapping, plus a host tool, button layouts and SWD tools.
 
-This is a modified version of [CoreFW (launchpad-core-firmware)](https://github.com/anthonyhfm/launchpad-core-firmware) by Anthony Hofmeister and contributors. It is not an official CoreFW release. CoreFW supports many Launchpad models; this fork targets only Mini mk1. Changes are maintained by [LouDnl](https://github.com/LouDnl/launchpad-mk1_usbsid) on branch `remap-mode`, made since November 2026, based on upstream branch `code` at commit `9fdc7bc`.
+This is a modified version of [CoreFW (launchpad-core-firmware)](https://github.com/anthonyhfm/launchpad-core-firmware) by Anthony Hofmeister and contributors. It is not an official CoreFW release. CoreFW supports many Launchpad models; this fork targets only Mini mk1. Changes are maintained by [LouDnl](https://github.com/LouDnl/launchpad-mk1_usbsid), made since November 2026, based on upstream branch `code` at commit `9fdc7bc`.
 
 ```sh
-git clone -b remap-mode https://github.com/LouDnl/launchpad-mk1_usbsid.git
+git clone https://github.com/LouDnl/launchpad-mk1_usbsid.git
 ```
 
 > [!NOTE]
